@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Time Table</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <div class="month">Month of <span id="month-name">January</span></div>
+        <div class="header-actions">
+          <div class="legend">
+            Click cells to cycle: empty -&gt; v -&gt; x -&gt; o
+          </div>
+          <button class="print-btn" id="print-btn" type="button">Print</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="tracker">
+          <div class="tracker-grid" id="tracker-grid" aria-label="Daily tracker grid"></div>
+        </section>
+
+        <aside class="side">
+          <section class="post-card" aria-label="Daily post">
+            <div class="post-header">
+              <div class="post-title">
+                Day <span id="post-day">1</span> / <span id="post-total">365</span> - Self Improvement
+              </div>
+              <div class="post-controls">
+                <label>
+                  Summary day
+                  <input id="summary-day" type="number" min="1" max="31" />
+                </label>
+                <label>
+                  Total days
+                  <input id="challenge-total" type="number" min="1" max="365" />
+                </label>
+              </div>
+            </div>
+            <ul class="post-list" id="post-list"></ul>
+            <div class="post-meta">
+              <label>
+                Screen time
+                <input id="screen-time" type="text" placeholder="8h 8m" />
+              </label>
+              <div class="post-score" id="post-score">Score: 0 / 0</div>
+            </div>
+            <label class="post-tags">
+              Hashtags
+              <input id="post-tags" type="text" />
+            </label>
+          </section>
+          <section class="achievements">
+            <h2>Achievements</h2>
+            <ol>
+              <li>Made my first $3-8 on Gumroad</li>
+              <li>Day 5-6 post reached 1M+ views</li>
+              <li>Hit my PR 2km run</li>
+            </ol>
+          </section>
+        </aside>
+      </main>
+
+      <section class="lower">
+        <div class="chart-card">
+          <div class="chart-head">Habit Score</div>
+          <div class="chart-grid">
+            <div class="corner"></div>
+            <div class="x-labels" id="x-labels"></div>
+            <div class="y-labels" id="y-labels"></div>
+            <canvas id="trend-canvas" aria-label="Progress chart"></canvas>
+          </div>
+          <div class="chart-note">Score equals the number of v marks per day.</div>
+        </div>
+
+        <div class="notes-card">
+          <h2>Notes</h2>
+          <div class="note-lines">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
